@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Diário — Hábitos e Hidratação</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Cabeçalho com data, backup e reset diário -->
+    <header class="topbar">
+      <div>
+        <h1>Painel Diário</h1>
+        <p id="data-atual" class="subtitulo"></p>
+      </div>
+      <div class="acoes-topo">
+        <button id="btn-exportar-json" type="button" class="btn btn-neutro">
+          Exportar JSON
+        </button>
+        <button id="btn-importar-json" type="button" class="btn btn-neutro">
+          Importar JSON
+        </button>
+        <input
+          id="input-arquivo-json"
+          type="file"
+          accept=".json,application/json"
+          class="oculto"
+        />
+        <button id="btn-novo-dia" type="button" class="btn btn-secundario">
+          Iniciar Novo Dia
+        </button>
+      </div>
+    </header>
+
+    <!-- Resumo geral do dia -->
+    <section class="card resumo-card" aria-label="Resumo geral do dia">
+      <div class="resumo-topo">
+        <span>Progresso geral do dia</span>
+        <strong id="progresso-geral-texto">0%</strong>
+      </div>
+      <div class="barra-externa">
+        <div id="barra-progresso-geral" class="barra-interna"></div>
+      </div>
+    </section>
+
+    <!-- Card de hidratação -->
+    <section class="card hidratacao-card" aria-label="Controle de hidratação">
+      <div class="card-header">
+        <h2>Hidratação Diária</h2>
+        <span id="agua-status" class="badge">0 / 2000 ml</span>
+      </div>
+
+      <div class="barra-externa">
+        <div id="barra-progresso-agua" class="barra-interna barra-agua"></div>
+      </div>
+
+      <div class="acoes-agua">
+        <button type="button" class="btn btn-agua" data-ml="200">+200 ml</button>
+        <button type="button" class="btn btn-agua" data-ml="500">+500 ml</button>
+        <button id="btn-desfazer-agua" type="button" class="btn btn-neutro">
+          Desfazer
+        </button>
+      </div>
+
+      <form id="form-meta-agua" class="meta-agua-form">
+        <label for="input-meta-agua">Meta diária (ml):</label>
+        <input
+          id="input-meta-agua"
+          type="number"
+          min="500"
+          max="10000"
+          step="100"
+          required
+        />
+        <button type="submit" class="btn btn-pequeno">Atualizar meta</button>
+      </form>
+    </section>
+
+    <!-- Cadastro / edição de hábitos -->
+    <section class="card" aria-label="Cadastro de hábitos">
+      <div class="card-header">
+        <h2 id="titulo-form-habito">Novo Hábito</h2>
+        <button id="btn-cancelar-edicao" type="button" class="btn-link oculto">
+          Cancelar edição
+        </button>
+      </div>
+
+      <form id="form-habito" class="form-habito">
+        <input type="hidden" id="habito-id-editando" />
+
+        <div class="campo">
+          <label for="input-nome-habito">Nome do hábito</label>
+          <input
+            id="input-nome-habito"
+            type="text"
+            placeholder="Ex.: Caminhar 30 minutos"
+            maxlength="80"
+            required
+          />
+        </div>
+
+        <div class="campo">
+          <label for="select-categoria-habito">Categoria</label>
+          <select id="select-categoria-habito">
+            <option value="Saúde">Saúde</option>
+            <option value="Estudo">Estudo</option>
+            <option value="Rotina">Rotina</option>
+            <option value="Lazer">Lazer</option>
+          </select>
+        </div>
+
+        <button id="btn-salvar-habito" type="submit" class="btn btn-primario">
+          Adicionar Hábito
+        </button>
+      </form>
+    </section>
+
+    <!-- Lista e filtros de hábitos -->
+    <section class="card" aria-label="Lista de hábitos">
+      <div class="card-header lista-header">
+        <h2>Hábitos do Dia</h2>
+        <div class="filtros" role="group" aria-label="Filtrar hábitos">
+          <select id="filtro-categoria" aria-label="Filtrar por categoria">
+            <option value="todas">Todas as categorias</option>
+            <option value="Saúde">Saúde</option>
+            <option value="Estudo">Estudo</option>
+            <option value="Rotina">Rotina</option>
+            <option value="Lazer">Lazer</option>
+          </select>
+          <button type="button" class="filtro-btn ativo" data-filtro="todos">
+            Todos
+          </button>
+          <button type="button" class="filtro-btn" data-filtro="pendentes">
+            Pendentes
+          </button>
+          <button type="button" class="filtro-btn" data-filtro="concluidos">
+            Concluídos
+          </button>
+        </div>
+      </div>
+
+      <ul id="lista-habitos" class="lista-habitos"></ul>
+      <p id="mensagem-vazia" class="mensagem-vazia oculto">
+        Nenhum hábito encontrado para este filtro.
+      </p>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
