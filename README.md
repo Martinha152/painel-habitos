@@ -14,7 +14,7 @@ Aplicação web para acompanhamento diário de hábitos e hidratação, com:
 - Registo de hidratação diária, meta e controlo de alterações. Definir ou alterar a meta diária de consumo de água (padrão inicial de 2.000 ml); Somar quantidades pré-definidas (+200 ml para copo, +500 ml para garrafa) com atualização imediata da barra de progresso; e	Botão para desfazer o último registro em caso de clique acidental.
 - Persistência local no navegador via `localStorage` e exportação/importação de dados em JSON.**Salvar** automaticamente todas as alterações no navegador (localStorage) ou via API simples para que os dados não sumam ao recarregar a página. Botão Iniciar Novo Dia (ou reset automático pela data do sistema) que desmarca os hábitos e zera o contador de água mantendo a lista cadastrada.
 
-## Arquitetura Atual
+## Arquitetura atual
 - `src/main/java/br/com/atividade1/painel_habitos/PainelHabitosApplication.java`
 - `controller/` (`PainelController.java`)
 - `model/` (`Habito.java`, `PainelEstado.java`)
@@ -22,11 +22,11 @@ Aplicação web para acompanhamento diário de hábitos e hidratação, com:
 - `src/main/resources/static/` (`index.html`, `script.js`, `style.css`)
 - `src/test/java/.../PainelHabitosApplicationTests.java`
 
-## Estado do Ambiente e Compilação Offline
+## Estado do ambiente e compilação offline
 - Compilação local validada em modo offline com `mvn -o test-compile` (**`BUILD SUCCESS`**).
 - **Restrição de rede conhecida:** o proxy local (`407`) bloqueia transferências automáticas do Maven, impedindo a resolução completa de artefactos em falta para o `spring-boot-maven-plugin:4.2.0` em modo offline.
 
-## Pendências e Evolução (`ex#02`)
+## Pendências e evolução (`ex#02`)
 - Camada `repository` para persistência em base de dados.
 - Camada `dto` e `mapper` para separar contratos HTTP do domínio.
 - Validações de entrada e tratamento consistente de erros na API REST.
