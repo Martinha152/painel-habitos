@@ -1,5 +1,4 @@
 package br.com.atividade1.painel_habitos.dto;
-import java.util.List;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
